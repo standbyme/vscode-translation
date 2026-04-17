@@ -1,0 +1,88 @@
+{
+  "name": "markdown-openai-translation",
+  "displayName": "Markdown OpenAI Translation",
+  "description": "Translate Markdown files in real time with OpenAI.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onCommand:markdownTranslation.translate",
+    "onCommand:markdownTranslation.setOpenAIKey",
+    "onCommand:markdownTranslation.clearOpenAIKey"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownTranslation.translate",
+        "title": "Translate",
+        "category": "Markdown Translation",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "markdownTranslation.setOpenAIKey",
+        "title": "Set OpenAI API Key",
+        "category": "Markdown Translation"
+      },
+      {
+        "command": "markdownTranslation.clearOpenAIKey",
+        "title": "Clear OpenAI API Key",
+        "category": "Markdown Translation"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "markdownTranslation.translate",
+          "when": "resourceLangId == markdown",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "markdownTranslation.translate",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "markdownTranslation.setOpenAIKey"
+        },
+        {
+          "command": "markdownTranslation.clearOpenAIKey"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Markdown Translation",
+      "properties": {
+        "markdownTranslation.targetLanguage": {
+          "type": "string",
+          "default": "English",
+          "description": "Target language for Markdown translations."
+        },
+        "markdownTranslation.debounceMilliseconds": {
+          "type": "number",
+          "default": 1200,
+          "minimum": 250,
+          "maximum": 10000,
+          "description": "Delay before retranslating after Markdown edits."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.97.0",
+    "typescript": "^5.8.0"
+  }
+}
